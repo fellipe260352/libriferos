@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Librífero e Cerimoniário na Santa Missa</title>
+  <style>
+    :root {
+      --cream: #FAF6EE;
+      --cream-dark: #F1E8D6;
+      --gold: #B8860B;
+      --gold-light: #E6C875;
+      --gold-soft: #FBF4DF;
+      --crimson: #8B1E24;
+      --crimson-dark: #631217;
+      --crimson-soft: #FCEEEF;
+      --charcoal: #222222;
+      --ink: #332E2A;
+      --muted: #665C54;
+      --white: #FFFFFF;
+      --green: #1E7A46;
+      --green-soft: #E9F7EF;
+      --border: rgba(184, 134, 11, 0.35);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      --radius: 22px;
+      --font-serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--charcoal);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      background: rgba(34, 34, 34, 0.96);
+      border-bottom: 1px solid rgba(184, 134, 11, 0.4);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 1.5px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      color: var(--gold-light);
+      font-size: 16px;
+      font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: rgba(250, 246, 238, 0.7);
+      display: none;
+    }
+    @media (min-width: 640px) {
+      .brand-sub { display: block; }
+      .brand-title { font-size: 18px; }
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .counter-pill {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(230, 200, 117, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(230, 200, 117, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-icon:active { transform: scale(0.95); }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 11.11%;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--gold-light));
+      transition: width 0.3s ease;
+    }
+
+    /* STAGE */
+    .stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      min-height: 70vh;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeUp 0.32s ease;
+    }
+    @media (min-width: 768px) {
+      .slide { padding: 36px 42px; }
+    }
+    .slide.active { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+    .slide-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.2;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+    @media (min-width: 768px) {
+      .slide-title { font-size: 34px; }
+    }
+    .slide-lead {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    /* COVER */
+    .slide-cover {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(230, 200, 117, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(230, 200, 117, 0.22) 0%, transparent 45%),
+        var(--crimson);
+      color: var(--cream);
+      border-color: var(--gold-light);
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+    }
+    .cover-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(184, 134, 11, 0.25);
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .cover-emblem {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: rgba(34, 34, 34, 0.35);
+      border: 2px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.15;
+      color: var(--gold-light);
+      max-width: 760px;
+      margin: 0 auto 14px;
+    }
+    @media (min-width: 768px) {
+      .cover-title { font-size: 50px; }
+    }
+    .cover-sub {
+      font-size: 17px;
+      max-width: 620px;
+      line-height: 1.5;
+      color: rgba(250, 246, 238, 0.92);
+      margin: 0 auto 26px;
+    }
+    .cover-hint {
+      margin-top: 18px;
+      font-size: 12px;
+      color: rgba(250, 246, 238, 0.68);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-gold {
+      background: var(--gold-light);
+      color: var(--charcoal);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    .btn-gold:hover { background: #f2d98d; }
+    .btn-crimson {
+      background: var(--crimson);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(139, 30, 36, 0.22);
+    }
+    .btn-crimson:hover { background: var(--crimson-dark); }
+    .btn-outline {
+      background: var(--white);
+      color: var(--crimson);
+      border: 1.5px solid var(--crimson);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* GRIDS & CARDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(34, 34, 34, 0.05);
+    }
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+    .card p, .card li {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .banner-note {
+      margin-top: 16px;
+      background: var(--cream-dark);
+      border-left: 5px solid var(--crimson);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .svg-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* CHECKLIST */
+    .check-bar {
+      width: 100%;
+      height: 12px;
+      background: var(--cream-dark);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .check-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      transition: width 0.3s ease;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 16px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .check-item input {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item.done {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    /* STEP CARDS (SLIDE 4) */
+    .step-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .step-grid { grid-template-columns: repeat(2, 1fr); }
+      .step-span-2 { grid-column: span 2; }
+    }
+    .step-card {
+      background: var(--white);
+      border: 2px dashed rgba(184, 134, 11, 0.75);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .step-card:active { transform: scale(0.99); }
+    .step-card.revealed {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--white);
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--crimson);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .step-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--cream-dark);
+      color: var(--charcoal);
+    }
+    .step-card.revealed .step-tag {
+      background: var(--green);
+      color: var(--white);
+    }
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--crimson);
+    }
+    .step-detail {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(184, 134, 11, 0.3);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .step-card.revealed .step-detail { display: block; }
+
+    /* DO / DON'T COLUMNS */
+    .compare-card {
+      border-radius: 18px;
+      padding: 20px;
+      border: 2px solid transparent;
+    }
+    .compare-do {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+    .compare-dont {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+    }
+    .compare-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+    .compare-do .compare-header { color: var(--green); }
+    .compare-dont .compare-header { color: var(--crimson); }
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+    .badge-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--white);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .compare-do .badge-icon { background: var(--green); }
+    .compare-dont .badge-icon { background: var(--crimson); }
+
+    /* Q&A CARDS (SLIDE 8) */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 760px) {
+      .qa-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .qa-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .qa-card.open {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+    .qa-q {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--charcoal);
+      line-height: 1.4;
+    }
+    .qa-chevron {
+      color: var(--crimson);
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .qa-card.open .qa-chevron { transform: rotate(180deg); }
+    .qa-a {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(184, 134, 11, 0.35);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .qa-card.open .qa-a { display: block; }
+
+    /* QUIZ (SLIDE 9) */
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { background: var(--cream-dark); }
+    .quiz-opt.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #14532D;
+    }
+    .quiz-opt.wrong {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson-dark);
+    }
+    .quiz-feedback {
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--green-soft); color: #14532D; border: 1px solid var(--green); }
+    .quiz-feedback.err { background: var(--crimson-soft); color: var(--crimson-dark); border: 1px solid var(--crimson); }
+
+    /* MODAL INDEX */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 480px;
+      padding: 20px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .menu-item.current {
+      background: var(--crimson);
+      color: var(--gold-light);
+      border-color: var(--crimson);
+    }
+
+    /* FOOTER NAV */
+    .bottombar {
+      background: rgba(34, 34, 34, 0.96);
+      border-top: 1px solid rgba(184, 134, 11, 0.4);
+      position: sticky;
+      bottom: 0;
+      z-index: 40;
+    }
+    .bottombar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dots {
+      display: none;
+      align-items: center;
+      gap: 7px;
+    }
+    @media (min-width: 640px) { .dots { display: flex; } }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(250, 246, 238, 0.28);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .dot.active {
+      background: var(--gold-light);
+      transform: scale(1.3);
+    }
+
+    .footer-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✝</div>
+        <div style="min-width:0;">
+          <div class="brand-title">Librífero e Cerimoniário</div>
+          <div class="brand-sub">Guia Interativo de Funções na Santa Missa</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="slide-counter" class="counter-pill">1 / 9</span>
+        <button id="open-menu-btn" class="btn-icon" aria-label="Abrir índice de slides" title="Índice">☰</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- INDEX MODAL -->
+  <div id="menu-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Índice da Apresentação">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px;">
+        <h3 style="font-family:var(--font-serif);color:var(--crimson);font-size:19px;">Índice da Apresentação</h3>
+        <button id="close-menu-btn" class="btn-icon" style="background:var(--cream-dark);color:var(--charcoal);border-color:var(--gold);" aria-label="Fechar índice">✕</button>
+      </div>
+      <div id="menu-list" class="modal-list"></div>
+    </div>
+  </div>
+
+  <!-- MAIN STAGE -->
+  <main id="stage" class="stage">
+
+    <!-- SLIDE 1: CAPA -->
+    <section class="slide slide-cover active" data-title="1. Capa">
+      <div>
+        <div class="cover-badge">Formação para Coroinhas e Acólitos</div>
+        <div class="cover-emblem">
+          <svg viewBox="0 0 120 120" width="78" height="78" fill="none" aria-hidden="true">
+            <!-- Missal aberto -->
+            <path d="M18 42 C34 36 48 38 60 44 C72 38 86 36 102 42 L102 86 C86 80 72 82 60 88 C48 82 34 80 18 86 Z" fill="#FAF6EE" stroke="#E6C875" stroke-width="3"/>
+            <line x1="60" y1="44" x2="60" y2="88" stroke="#B8860B" stroke-width="2.5"/>
+            <line x1="28" y1="54" x2="50" y2="54" stroke="#8B1E24" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="28" y1="64" x2="50" y2="64" stroke="#665C54" stroke-width="2" stroke-linecap="round"/>
+            <line x1="70" y1="54" x2="92" y2="54" stroke="#8B1E24" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="70" y1="64" x2="92" y2="64" stroke="#665C54" stroke-width="2" stroke-linecap="round"/>
+            <!-- Fita -->
+            <path d="M52 44 L52 98 L56 93 L60 98 L60 44" fill="#8B1E24"/>
+          </svg>
+        </div>
+        <h1 class="cover-title">Librífero e Cerimoniário na Santa Missa</h1>
+        <p class="cover-sub">
+          Guia prático de funções, o que <strong>pode</strong> e o que <strong>não pode</strong> fazer, com perguntas interativas para a formação da equipe do altar.
+        </p>
+        <button class="btn btn-gold" onclick="goToSlide(1)">Começar Apresentação →</button>
+        <div class="cover-hint">No iPad: deslize para os lados ou toque nos botões abaixo. No computador: setas ← / →.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: O QUE É O LIBRÍFERO (E O MISSAL) -->
+    <section class="slide" data-title="2. O que é o Librífero">
+      <div>
+        <div class="eyebrow">Função 1 • Serviço do Livro</div>
+        <h2 class="slide-title">O que é o Librífero (e o Missal)?</h2>
+        <p class="slide-lead">
+          O <strong>librífero</strong> é o coroinha ou acólito que apoia diretamente o celebrante conduzindo e sustentando o <strong>Missal Romano</strong> durante as orações.
+        </p>
+
+        <div class="grid-2" style="align-items:center;">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card">
+              <h3>Missal Romano</h3>
+              <p>É o livro principal da Santa Missa. Nele estão as orações que o padre reza: Coleta, Oração sobre as Oferendas, Prefácios, Oração Eucarística e Oração depois da Comunhão.</p>
+            </div>
+            <div class="card">
+              <h3>Estante (Atril) e Fitas</h3>
+              <p>A <strong>estante/atril</strong> apoia o livro no altar com firmeza. As <strong>fitas marcadoras</strong> deixam as páginas prontas para que o padre encontre cada oração sem demora.</p>
+            </div>
+          </div>
+
+          <div class="svg-box">
+            <svg viewBox="0 0 360 230" style="width:100%;max-width:360px;height:auto;" aria-label="Diagrama de um Missal Romano aberto com fitas coloridas sobre o atril">
+              <!-- Atril / Estante -->
+              <polygon points="48,176 312,176 330,192 30,192" fill="#8B5A2B" stroke="#5C3A1B" stroke-width="2"/>
+              <rect x="75" y="192" width="210" height="12" rx="4" fill="#6E441E"/>
+              <polygon points="105,204 255,204 240,220 120,220" fill="#5C3A1B"/>
+
+              <!-- Capa do Missal -->
+              <path d="M52 162 L308 162 L300 174 L60 174 Z" fill="#8B1E24" stroke="#631217" stroke-width="2"/>
+
+              <!-- Páginas abertas -->
+              <path d="M58 56 C100 44 142 48 180 62 C218 48 260 44 302 56 L302 158 C260 146 218 150 180 162 C142 150 100 146 58 158 Z" fill="#FAF6EE" stroke="#B8860B" stroke-width="2.5"/>
+              <line x1="180" y1="62" x2="180" y2="162" stroke="#B8860B" stroke-width="2"/>
+
+              <!-- Linhas de texto -->
+              <line x1="78" y1="78" x2="160" y2="78" stroke="#8B1E24" stroke-width="4" stroke-linecap="round"/>
+              <line x1="78" y1="94" x2="160" y2="94" stroke="#665C54" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="78" y1="108" x2="152" y2="108" stroke="#665C54" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="78" y1="122" x2="156" y2="122" stroke="#665C54" stroke-width="2.5" stroke-linecap="round"/>
+
+              <line x1="200" y1="78" x2="282" y2="78" stroke="#8B1E24" stroke-width="4" stroke-linecap="round"/>
+              <line x1="200" y1="94" x2="282" y2="94" stroke="#665C54" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="200" y1="108" x2="274" y2="108" stroke="#665C54" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="200" y1="122" x2="278" y2="122" stroke="#665C54" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Fitas marcadoras -->
+              <path d="M132 148 L132 186 L138 180 L144 186 L144 150 Z" fill="#8B1E24"/>
+              <path d="M174 158 L174 196 L180 190 L186 196 L186 158 Z" fill="#B8860B"/>
+              <path d="M216 150 L216 186 L222 180 L228 186 L228 148 Z" fill="#1E7A46"/>
+            </svg>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px;text-align:center;">
+              Missal Romano aberto sobre o atril com fitas marcadoras (Coleta, Oferendas e Pós-Comunhão)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PREPARAÇÃO ANTES DA MISSA (CHECKLIST) -->
+    <section class="slide" data-title="3. Preparação do Librífero">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <div class="eyebrow" style="margin:0;">Antes da Celebração • Librífero</div>
+          <span id="prep-status" class="counter-pill" style="background:var(--cream-dark);color:var(--charcoal);border-color:var(--gold);">0 / 4 concluídos</span>
+        </div>
+        <h2 class="slide-title">Preparação Antes da Missa</h2>
+        <p class="slide-lead">Toque em cada item para marcar como conferido antes do início da celebração.</p>
+
+        <div class="check-bar"><div id="prep-bar-fill" class="check-bar-fill"></div></div>
+
+        <label class="check-item" onclick="togglePrep(this)">
+          <input type="checkbox" class="prep-cb" />
+          <div>
+            <strong>1. Conferir se o Missal está limpo e inteiro</strong>
+            <div style="font-size:13px;color:var(--muted);">Verifique capa, páginas soltas e se está no lugar certo da sacristia ou do altar.</div>
+          </div>
+        </label>
+
+        <label class="check-item" onclick="togglePrep(this)">
+          <input type="checkbox" class="prep-cb" />
+          <div>
+            <strong>2. Posicionar as fitas e marcadores do dia</strong>
+            <div style="font-size:13px;color:var(--muted);">Deixe marcadas a <strong>Coleta</strong>, a <strong>Oração sobre as Oferendas</strong> e a <strong>Oração depois da Comunhão</strong>.</div>
+          </div>
+        </label>
+
+        <label class="check-item" onclick="togglePrep(this)">
+          <input type="checkbox" class="prep-cb" />
+          <div>
+            <strong>3. Checar firmeza e altura da estante (atril)</strong>
+            <div style="font-size:13px;color:var(--muted);">Garanta que o apoio não balance e esteja na altura confortável para o celebrante ler.</div>
+          </div>
+        </label>
+
+        <label class="check-item" onclick="togglePrep(this)">
+          <input type="checkbox" class="prep-cb" />
+          <div>
+            <strong>4. Confirmar onde será a leitura com o padre/cerimoniário</strong>
+            <div style="font-size:13px;color:var(--muted);">Alinhe se as orações serão feitas na <strong>cadeira</strong> (com você segurando) ou no <strong>altar</strong>.</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="footer-row" style="justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="resetPrep()">Limpar checklist</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PASSO A PASSO NA MISSA (LIBRÍFERO) -->
+    <section class="slide" data-title="4. Passo a Passo do Librífero">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <div class="eyebrow" style="margin:0;">Sequência Litúrgica • Clique para Revelar</div>
+          <span id="step-badge" class="counter-pill" style="background:var(--crimson);color:var(--gold-light);border:none;">0 / 5 revelados</span>
+        </div>
+        <h2 class="slide-title">Passo a Passo na Missa (Librífero)</h2>
+        <p class="slide-lead">Toque em cada momento para mostrar aos coroinhas o que o librífero faz em cada parte.</p>
+
+        <div class="step-grid">
+          <div id="sc-0" class="step-card" onclick="revealStep(0)">
+            <div class="step-head">
+              <span class="step-num">1</span>
+              <span class="step-tag">Toque</span>
+            </div>
+            <div class="step-title">Entrada</div>
+            <div class="step-detail">Entra integrado ao grupo do altar, sem pressa e atento ao ritmo. Se levar o Missal na procissão, segura com as duas mãos na altura do peito.</div>
+          </div>
+
+          <div id="sc-1" class="step-card" onclick="revealStep(1)">
+            <div class="step-head">
+              <span class="step-num">2</span>
+              <span class="step-tag">Toque</span>
+            </div>
+            <div class="step-title">Coleta (Oração Inicial)</div>
+            <div class="step-detail">Aproxima-se da cadeira do padre quando ele convida à oração, apresenta o Missal aberto na altura confortável e aguarda em silêncio até o “Amém”.</div>
+          </div>
+
+          <div id="sc-2" class="step-card" onclick="revealStep(2)">
+            <div class="step-head">
+              <span class="step-num">3</span>
+              <span class="step-tag">Toque</span>
+            </div>
+            <div class="step-title">Preparação das Oferendas</div>
+            <div class="step-detail">Apoia o livro quando necessário e ajuda a manter o espaço livre para as ofertas, sem cruzar na frente do celebrante.</div>
+          </div>
+
+          <div id="sc-3" class="step-card" onclick="revealStep(3)">
+            <div class="step-head">
+              <span class="step-num">4</span>
+              <span class="step-tag">Toque</span>
+            </div>
+            <div class="step-title">Oração depois da Comunhão</div>
+            <div class="step-detail">Apresenta novamente o Missal já aberto na fita certa para a oração final, mantendo postura firme e tranquila.</div>
+          </div>
+
+          <div id="sc-4" class="step-card step-span-2" onclick="revealStep(4)">
+            <div class="step-head">
+              <span class="step-num">5</span>
+              <span class="step-tag">Toque</span>
+            </div>
+            <div class="step-title">Bênção e Saída</div>
+            <div class="step-detail">Permanece atento até a bênção final e a despedida; recolhe o Missal com calma e acompanha a saída conforme a organização da equipe.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-row">
+        <button class="btn btn-outline" onclick="resetSteps()">Ocultar tudo</button>
+        <button class="btn btn-crimson" onclick="revealNextStep()">Revelar próximo →</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: LIBRÍFERO — PODE vs NÃO PODE -->
+    <section class="slide" data-title="5. Librífero: Pode vs Não Pode">
+      <div>
+        <div class="eyebrow">Postura Prática • Librífero</div>
+        <h2 class="slide-title">Librífero: O que PODE vs. O que NÃO PODE</h2>
+        <p class="slide-lead">Regras simples para ajudar o padre com segurança, respeito e elegância no altar.</p>
+
+        <div class="grid-2">
+          <div class="compare-card compare-do">
+            <div class="compare-header">✓ O que PODE fazer</div>
+            <ul class="compare-list">
+              <li><span class="badge-icon">✓</span><span>Segurar o Missal com as <strong>duas mãos</strong>, firme e na altura confortável para o padre.</span></li>
+              <li><span class="badge-icon">✓</span><span>Virar o livro <strong>levemente para o padre</strong>, sem aproximar demais do rosto.</span></li>
+              <li><span class="badge-icon">✓</span><span>Acompanhar em <strong>silêncio e atenção</strong> até o final de cada oração.</span></li>
+              <li><span class="badge-icon">✓</span><span>Recolher e devolver o Missal com <strong>calma e reverência</strong>.</span></li>
+            </ul>
+          </div>
+
+          <div class="compare-card compare-dont">
+            <div class="compare-header">✕ O que NÃO PODE fazer</div>
+            <ul class="compare-list">
+              <li><span class="badge-icon">✕</span><span>Segurar o Missal com <strong>uma mão só</strong>, como se fosse uma pasta.</span></li>
+              <li><span class="badge-icon">✕</span><span><strong>Fechar o livro antes</strong> de o padre terminar a oração.</span></li>
+              <li><span class="badge-icon">✕</span><span>Deixar as <strong>fitas marcadoras</strong> no lugar errado.</span></li>
+              <li><span class="badge-icon">✕</span><span><strong>Correr</strong> ou <strong>virar as costas bruscamente</strong> para o altar.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: O QUE É O CERIMONIÁRIO -->
+    <section class="slide" data-title="6. O que é o Cerimoniário">
+      <div>
+        <div class="eyebrow">Função 2 • Coordenação do Altar</div>
+        <h2 class="slide-title">O que é o Cerimoniário?</h2>
+        <p class="slide-lead">Pense no cerimoniário como o <strong>“técnico em quadra”</strong> do altar: ele organiza tudo com discrição para que a Missa aconteça em paz e ordem.</p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Coordenar o Serviço</h3>
+            <p>Confere antes da Missa o rito do dia, livros, velas, alfaias e o lugar de cada coroinha e acólito na escala.</p>
+          </div>
+          <div class="card">
+            <h3>2. Ordem e Discrição</h3>
+            <p>Orienta os movimentos com gestos discretos durante a celebração, sem aparecer mais que a própria liturgia.</p>
+          </div>
+          <div class="card">
+            <h3>3. Resolver Imprevistos</h3>
+            <p>Se faltar alguém, um livro sair do lugar ou uma vela apagar, resolve na hora com calma e sem gerar tumulto.</p>
+          </div>
+        </div>
+
+        <div class="banner-note">
+          <strong>Resumo rápido:</strong> quanto melhor o cerimoniário trabalha, <strong>menos as pessoas percebem</strong> que ele está coordenando — tudo flui naturalmente!
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: CERIMONIÁRIO — PODE vs NÃO PODE -->
+    <section class="slide" data-title="7. Cerimoniário: Pode vs Não Pode">
+      <div>
+        <div class="eyebrow">Postura Prática • Cerimoniário</div>
+        <h2 class="slide-title">Cerimoniário: O que PODE vs. O que NÃO PODE</h2>
+        <p class="slide-lead">Liderança no altar é sempre serviço, discrição e cuidado com a assembleia.</p>
+
+        <div class="grid-2">
+          <div class="compare-card compare-do">
+            <div class="compare-header">✓ O que PODE fazer</div>
+            <ul class="compare-list">
+              <li><span class="badge-icon">✓</span><span>Orientar discretamente com <strong>gestos e sinais</strong> calmos.</span></li>
+              <li><span class="badge-icon">✓</span><span>Conferir <strong>alfaias, livros e velas</strong> antes de começar a Missa.</span></li>
+              <li><span class="badge-icon">✓</span><span>Ajustar a <strong>estante/atril</strong> do Missal quando necessário.</span></li>
+              <li><span class="badge-icon">✓</span><span><strong>Assumir o livro</strong> se faltar librífero ou se o padre pedir.</span></li>
+            </ul>
+          </div>
+
+          <div class="compare-card compare-dont">
+            <div class="compare-header">✕ O que NÃO PODE fazer</div>
+            <ul class="compare-list">
+              <li><span class="badge-icon">✕</span><span>Chamar atenção <strong>falando alto</strong> durante a Missa.</span></li>
+              <li><span class="badge-icon">✕</span><span>Agir de forma <strong>autoritária ou apressada</strong> com os coroinhas.</span></li>
+              <li><span class="badge-icon">✕</span><span><strong>Atrapalhar a visão</strong> da assembleia ou cruzar na frente do celebrante sem necessidade.</span></li>
+              <li><span class="badge-icon">✕</span><span>Abandonar a coordenação do rito por <strong>vaidade</strong>.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PERGUNTAS INTERATIVAS (CLIQUE PARA REVELAR) -->
+    <section class="slide" data-title="8. Perguntas Interativas">
+      <div>
+        <div class="eyebrow">Roda de Conversa • Clique para Revelar</div>
+        <h2 class="slide-title">Perguntas Interativas</h2>
+        <p class="slide-lead">Pergunte primeiro para a turma e depois toque em cada card para revelar a resposta certa.</p>
+
+        <div class="qa-grid">
+          <div class="qa-card" onclick="toggleQA(this)">
+            <div class="qa-q">
+              <span>1. Qual é a primeira coisa que o librífero deve conferir antes da Missa?</span>
+              <span class="qa-chevron">▾</span>
+            </div>
+            <div class="qa-a">Se o <strong>Missal Romano</strong> está limpo, inteiro e com as <strong>fitas marcadoras</strong> nas orações do dia (Coleta, Oferendas e Pós-Comunhão).</div>
+          </div>
+
+          <div class="qa-card" onclick="toggleQA(this)">
+            <div class="qa-q">
+              <span>2. O cerimoniário conduz o livro no altar?</span>
+              <span class="qa-chevron">▾</span>
+            </div>
+            <div class="qa-a">No cenário ideal, <strong>não</strong> — essa é a função do librífero. O cerimoniário só assume o livro se faltar alguém ou se o padre pedir diretamente.</div>
+          </div>
+
+          <div class="qa-card" onclick="toggleQA(this)">
+            <div class="qa-q">
+              <span>3. Como o librífero deve segurar o Missal na hora da Coleta?</span>
+              <span class="qa-chevron">▾</span>
+            </div>
+            <div class="qa-a">Sempre com as <strong>duas mãos</strong>, firme, na altura confortável para o padre e levemente inclinado em direção a ele.</div>
+          </div>
+
+          <div class="qa-card" onclick="toggleQA(this)">
+            <div class="qa-q">
+              <span>4. O que fazer se o padre terminar a oração?</span>
+              <span class="qa-chevron">▾</span>
+            </div>
+            <div class="qa-a">Aguardar em silêncio o encerramento completo (o “Amém”), fechar o livro com calma e retornar ao seu lugar sem correr.</div>
+          </div>
+
+          <div class="qa-card" onclick="toggleQA(this)">
+            <div class="qa-q">
+              <span>5. O cerimoniário pode assumir a função do librífero?</span>
+              <span class="qa-chevron">▾</span>
+            </div>
+            <div class="qa-a"><strong>Sim!</strong> Se a equipe estiver reduzida, o librífero precisar sair ou o celebrante solicitar, o cerimoniário entra e resolve sem tumulto.</div>
+          </div>
+
+          <div class="qa-card" onclick="toggleQA(this)">
+            <div class="qa-q">
+              <span>6. Como o cerimoniário deve dar instruções durante a Missa?</span>
+              <span class="qa-chevron">▾</span>
+            </div>
+            <div class="qa-a">De forma <strong>discreta</strong>, usando pequenos gestos e sinais calmos — nunca falando alto ou chamando atenção da assembleia.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-row">
+        <button class="btn btn-outline" onclick="setAllQA(false)">Ocultar todas</button>
+        <button class="btn btn-crimson" onclick="setAllQA(true)">Mostrar todas</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: QUIZ RÁPIDO DE FIXAÇÃO -->
+    <section class="slide" data-title="9. Quiz de Fixação">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <div class="eyebrow" style="margin:0;">Desafio Final</div>
+          <span id="quiz-progress" class="counter-pill" style="background:var(--crimson);color:var(--gold-light);border:none;">Pergunta 1 de 4</span>
+        </div>
+        <h2 class="slide-title">Quiz Rápido de Fixação</h2>
+
+        <div id="quiz-box" class="card">
+          <h3 id="quiz-q" style="font-family:var(--font-sans);font-size:19px;margin-bottom:14px;"></h3>
+          <div id="quiz-opts"></div>
+          <div id="quiz-fb" class="quiz-feedback"></div>
+          <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+            <button id="quiz-next" class="btn btn-crimson" style="display:none;" onclick="nextQuiz()">Próxima →</button>
+          </div>
+        </div>
+
+        <div id="quiz-done" class="card" style="display:none;text-align:center;border:2px solid var(--gold);padding:30px;">
+          <h3 style="font-size:28px;color:var(--crimson);margin-bottom:10px;">Parabéns!</h3>
+          <p id="quiz-score" style="font-size:17px;margin-bottom:18px;"></p>
+          <button class="btn btn-crimson" onclick="restartQuiz()">Refazer Quiz</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <footer class="bottombar">
+    <div class="bottombar-inner">
+      <button id="prev-btn" class="btn btn-ghost" onclick="changeSlide(-1)">← Anterior</button>
+      <div id="dots" class="dots" aria-label="Indicadores de slides"></div>
+      <button id="next-btn" class="btn btn-gold" onclick="changeSlide(1)">Próximo →</button>
+    </div>
+  </footer>
+
+  <script>
+    // =====================================
+    // NAVEGAÇÃO (BOTÕES, TECLADO, SWIPE)
+    // =====================================
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var currentSlide = 0;
+
+    function initNav() {
+      var dotsEl = document.getElementById('dots');
+      var menuList = document.getElementById('menu-list');
+      dotsEl.innerHTML = '';
+      menuList.innerHTML = '';
+
+      slides.forEach(function (s, i) {
+        var dot = document.createElement('button');
+        dot.className = 'dot';
+        dot.setAttribute('aria-label', 'Ir para slide ' + (i + 1));
+        dot.onclick = function () { goToSlide(i); };
+        dotsEl.appendChild(dot);
+
+        var item = document.createElement('button');
+        item.className = 'menu-item';
+        item.textContent = s.getAttribute('data-title') || ('Slide ' + (i + 1));
+        item.onclick = function () {
+          goToSlide(i);
+          closeMenu();
+        };
+        menuList.appendChild(item);
+      });
+
+      updateSlideUI();
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= slides.length) index = slides.length - 1;
+      currentSlide = index;
+      updateSlideUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    function updateSlideUI() {
+      slides.forEach(function (s, i) {
+        if (i === currentSlide) s.classList.add('active');
+        else s.classList.remove('active');
+      });
+
+      document.getElementById('slide-counter').textContent = (currentSlide + 1) + ' / ' + slides.length;
+      document.getElementById('progress-fill').style.width = (((currentSlide + 1) / slides.length) * 100) + '%';
+      document.getElementById('prev-btn').disabled = currentSlide === 0;
+      document.getElementById('next-btn').disabled = currentSlide === slides.length - 1;
+
+      var dots = document.querySelectorAll('.dot');
+      dots.forEach(function (d, i) {
+        d.className = i === currentSlide ? 'dot active' : 'dot';
+      });
+
+      var menuItems = document.querySelectorAll('.menu-item');
+      menuItems.forEach(function (m, i) {
+        m.className = i === currentSlide ? 'menu-item current' : 'menu-item';
+      });
+    }
+
+    var menuModal = document.getElementById('menu-modal');
+    function closeMenu() { menuModal.classList.remove('open'); }
+    document.getElementById('open-menu-btn').onclick = function () { menuModal.classList.add('open'); };
+    document.getElementById('close-menu-btn').onclick = closeMenu;
+    menuModal.onclick = function (e) { if (e.target === menuModal) closeMenu(); };
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      else if (e.key === 'ArrowLeft') changeSlide(-1);
+      else if (e.key === 'Escape') closeMenu();
+    });
+
+    var touchStartX = 0;
+    var stageEl = document.getElementById('stage');
+    stageEl.addEventListener('touchstart', function (e) {
+      if (e.changedTouches && e.changedTouches.length > 0) {
+        touchStartX = e.changedTouches[0].clientX;
+      }
+    }, { passive: true });
+    stageEl.addEventListener('touchend', function (e) {
+      if (e.changedTouches && e.changedTouches.length > 0) {
+        var diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 55) {
+          if (diff > 0) changeSlide(1);
+          else changeSlide(-1);
+        }
+      }
+    }, { passive: true });
+
+    // =====================================
+    // SLIDE 3: CHECKLIST DO LIBRÍFERO
+    // =====================================
+    var prepCbs = Array.prototype.slice.call(document.querySelectorAll('.prep-cb'));
+
+    function togglePrep(label) {
+      var input = label.querySelector('input');
+      setTimeout(function () {
+        if (input.checked) label.classList.add('done');
+        else label.classList.remove('done');
+        updatePrepUI();
+      }, 0);
+    }
+
+    function updatePrepUI() {
+      var done = prepCbs.filter(function (c) { return c.checked; }).length;
+      document.getElementById('prep-status').textContent = done + ' / ' + prepCbs.length + ' concluídos';
+      document.getElementById('prep-bar-fill').style.width = ((done / prepCbs.length) * 100) + '%';
+    }
+
+    function resetPrep() {
+      prepCbs.forEach(function (c) {
+        c.checked = false;
+        c.parentElement.classList.remove('done');
+      });
+      updatePrepUI();
+    }
+
+    // =====================================
+    // SLIDE 4: PASSO A PASSO (REVELAR)
+    // =====================================
+    var stepRevealed = [false, false, false, false, false];
+
+    function updateStepBadge() {
+      var count = stepRevealed.filter(Boolean).length;
+      document.getElementById('step-badge').textContent = count + ' / 5 revelados';
+    }
+
+    function revealStep(idx) {
+      var card = document.getElementById('sc-' + idx);
+      if (!card) return;
+      stepRevealed[idx] = true;
+      card.classList.add('revealed');
+      card.querySelector('.step-tag').textContent = 'Revelado';
+      updateStepBadge();
+    }
+
+    function revealNextStep() {
+      var next = stepRevealed.indexOf(false);
+      if (next !== -1) revealStep(next);
+    }
+
+    function resetSteps() {
+      stepRevealed = [false, false, false, false, false];
+      for (var i = 0; i < 5; i++) {
+        var card = document.getElementById('sc-' + i);
+        card.classList.remove('revealed');
+        card.querySelector('.step-tag').textContent = 'Toque';
+      }
+      updateStepBadge();
+    }
+
+    // =====================================
+    // SLIDE 8: PERGUNTAS INTERATIVAS
+    // =====================================
+    function toggleQA(card) {
+      card.classList.toggle('open');
+    }
+
+    function setAllQA(open) {
+      var cards = document.querySelectorAll('.qa-card');
+      cards.forEach(function (c) {
+        if (open) c.classList.add('open');
+        else c.classList.remove('open');
+      });
+    }
+
+    // =====================================
+    // SLIDE 9: QUIZ RÁPIDO
+    // =====================================
+    var quizData = [
+      {
+        q: '1. Como o librífero deve segurar o Missal Romano ao apresentá-lo ao padre?',
+        opts: ['Com uma mão só, ao lado do corpo', 'Com as duas mãos, firme e levemente inclinado para o padre', 'Apoiado no ombro'],
+        ans: 1,
+        fb: 'O Missal deve ser segurado com as duas mãos, firme e na altura confortável para o celebrante.'
+      },
+      {
+        q: '2. Qual é a melhor comparação para entender o papel do cerimoniário?',
+        opts: ['O "técnico em quadra" do altar', 'Quem fica parado sem ajudar ninguém', 'Quem fala alto para mandar nos outros'],
+        ans: 0,
+        fb: 'O cerimoniário coordena tudo com discrição e entra para resolver se algum imprevisto acontecer.'
+      },
+      {
+        q: '3. O que o librífero NÃO pode fazer durante uma oração?',
+        opts: ['Acompanhar em silêncio', 'Manter as fitas marcadas corretamente', 'Fechar o livro antes de o padre terminar a oração'],
+        ans: 2,
+        fb: 'É preciso aguardar o encerramento completo da oração antes de fechar ou recolher o Missal.'
+      },
+      {
+        q: '4. Como o cerimoniário deve orientar os coroinhas durante a Santa Missa?',
+        opts: ['Chamando atenção falando alto', 'Com gestos discretos e calmos', 'Atravessando na frente do padre sem necessidade'],
+        ans: 1,
+        fb: 'A orientação deve ser sempre discreta, mantendo a ordem e a paz da celebração.'
+      }
+    ];
+
+    var qIdx = 0;
+    var qScore = 0;
+    var qLocked = false;
+
+    function renderQuiz() {
+      var item = quizData[qIdx];
+      qLocked = false;
+      document.getElementById('quiz-progress').textContent = 'Pergunta ' + (qIdx + 1) + ' de ' + quizData.length;
+      document.getElementById('quiz-q').textContent = item.q;
+      document.getElementById('quiz-fb').className = 'quiz-feedback';
+      document.getElementById('quiz-fb').textContent = '';
+      document.getElementById('quiz-next').style.display = 'none';
+
+      var optsEl = document.getElementById('quiz-opts');
+      optsEl.innerHTML = '';
+      item.opts.forEach(function (text, i) {
+        var b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.textContent = text;
+        b.onclick = function () { answerQuiz(i, b); };
+        optsEl.appendChild(b);
+      });
+    }
+
+    function answerQuiz(choice, btn) {
+      if (qLocked) return;
+      qLocked = true;
+      var item = quizData[qIdx];
+      var all = document.querySelectorAll('.quiz-opt');
+      all.forEach(function (b, i) {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add('correct');
+      });
+
+      var fb = document.getElementById('quiz-fb');
+      if (choice === item.ans) {
+        qScore++;
+        fb.className = 'quiz-feedback show ok';
+        fb.textContent = 'Correto! ' + item.fb;
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'quiz-feedback show err';
+        fb.textContent = 'Quase! ' + item.fb;
+      }
+
+      var nextBtn = document.getElementById('quiz-next');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = qIdx === quizData.length - 1 ? 'Ver Placar Final' : 'Próxima →';
+    }
+
+    function nextQuiz() {
+      if (qIdx < quizData.length - 1) {
+        qIdx++;
+        renderQuiz();
+      } else {
+        document.getElementById('quiz-box').style.display = 'none';
+        document.getElementById('quiz-done').style.display = 'block';
+        document.getElementById('quiz-score').innerHTML =
+          'Você acertou <strong>' + qScore + ' de ' + quizData.length + '</strong> perguntas!';
+      }
+    }
+
+    function restartQuiz() {
+      qIdx = 0;
+      qScore = 0;
+      document.getElementById('quiz-done').style.display = 'none';
+      document.getElementById('quiz-box').style.display = 'block';
+      renderQuiz();
+    }
+
+    // Inicialização imediata
+    initNav();
+    renderQuiz();
+  </script>
+</body>
+</html>
